@@ -1,0 +1,2 @@
+2026-12-09T14:30:14.050Z WARN [orders] billing returned 500 for order 7741, will retry
+2026-12-09T14:31:15.300Z ERROR [orders] order 7741 not invoiced: billing returned 500

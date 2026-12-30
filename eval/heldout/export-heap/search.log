@@ -1,0 +1,9 @@
+2026-12-14T10:02:00.000Z INFO [search] search 2.9.0 started, -Xmx1g
+2026-12-14T10:15:11.230Z INFO [search] GET /search?q=lamp 200 24ms
+2026-12-14T10:20:05.610Z INFO [search] GET /export?index=products size=unlimited accepted (2104553 documents)
+2026-12-14T10:20:31.940Z WARN [search] GC pause 3900ms, heap 978M of 1024M after collection
+2026-12-14T10:20:58.077Z ERROR [search] java.lang.OutOfMemoryError: Java heap space at ExportHandler.collectAll
+2026-12-14T10:20:58.500Z FATAL [search] process exits with code 3
+2026-12-14T10:21:09.030Z INFO [search] search 2.9.0 started, -Xmx1g
+2026-12-14T10:21:40.800Z INFO [search] GET /export?index=products size=unlimited accepted (2104553 documents)
+2026-12-14T10:22:29.115Z ERROR [search] java.lang.OutOfMemoryError: Java heap space at ExportHandler.collectAll

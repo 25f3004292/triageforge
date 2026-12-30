@@ -1,0 +1,35 @@
+# Render Blueprint for TriageForge. Render injects PORT.
+# The agents need a Google Gemini API key; it is required (free at https://aistudio.google.com/apikey).
+# Locally it is read from GEMINI_API_KEY (or TRIAGEFORGE_GEMINI_API_KEY); on Render it is the
+# GEMINI_API_KEY secret env var declared below.
+# GEMINI_API_KEY has sync: false, so Render asks for the value when you apply the
+# Blueprint and keeps it as a secret; it is never stored in this file.
+# TRIAGEFORGE_GEMINI_API_KEY also works (it wins when both are set); this file declares
+# GEMINI_API_KEY. TRIAGEFORGE_MODEL is optional (default gemini-3.8-flash; second choice
+# on HTTP 429: gemini-3.5-flash-lite); the entry below picks it for the live service.
+# Without the key the service runs in setup mode: the page explains how to set it
+# and POST /api/triage returns 503.
+services:
+  - type: web
+    name: triageforge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      # The free tier allows only a few requests a day on gemini-3.8-flash, so the live
+      # service goes straight to the model that all measured results come from.
+      # With a paid key, use gemini-3.8-flash; this model then takes over when it fails.
+      - key: TRIAGEFORGE_MODEL
+        value: gemini-3.5-flash-lite
+      # Render sits behind a proxy, so the visitor id comes from X-Forwarded-For.
+      - key: TRIAGEFORGE_TRUST_PROXY
+        value: "1"
+      # Daily limits for POST /api/triage (0 = no limit), so nobody can use up the key.
+      - key: TRIAGEFORGE_RUNS_PER_VISITOR_PER_DAY
+        value: "10"
+      - key: TRIAGEFORGE_RUNS_PER_DAY
+        value: "100"

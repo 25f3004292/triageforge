@@ -1,0 +1,30 @@
+{"timestamp":"2026-12-23T08:00:00.120Z","level":"info","svc":"worker","event":"worker started","concurrency":8,"queue":"crm-sync","retry_policy":"exponential, max 5 attempts, no jitter"}
+{"timestamp":"2026-12-23T08:00:05.402Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10001","upstream":"api.crmhub.example","duration_ms":412}
+{"timestamp":"2026-12-23T08:00:21.880Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10002","upstream":"api.crmhub.example","duration_ms":388}
+{"timestamp":"2026-12-23T08:00:41.019Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10003","upstream":"api.crmhub.example","duration_ms":405}
+{"timestamp":"2026-12-23T08:01:02.550Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10004","upstream":"api.crmhub.example","duration_ms":377}
+{"timestamp":"2026-12-23T08:01:30.777Z","level":"debug","svc":"worker","event":"queue depth","depth":14}
+{"timestamp":"2026-12-23T08:01:44.301Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10005","upstream":"api.crmhub.example","duration_ms":421}
+{"timestamp":"2026-12-23T08:02:12.300Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10006","upstream":"api.crmhub.example","duration_ms":399}
+{"timestamp":"2026-12-23T08:02:40.006Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10007","upstream":"api.crmhub.example","duration_ms":402}
+{"timestamp":"2026-12-23T08:03:00.000Z","level":"info","svc":"scheduler","event":"enqueued nightly backfill","jobs":5000,"queue":"crm-sync"}
+{"timestamp":"2026-12-23T08:03:04.881Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10008","upstream":"api.crmhub.example","duration_ms":397}
+{"timestamp":"2026-12-23T08:03:09.115Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10009","upstream":"api.crmhub.example","duration_ms":380}
+{"timestamp":"2026-12-23T08:03:20.115Z","level":"warning","svc":"worker","event":"upstream responded 429 Too Many Requests","job_id":"sync-10019","retry_after_s":30,"x_ratelimit_remaining":0}
+{"timestamp":"2026-12-23T08:03:20.540Z","level":"warning","svc":"worker","event":"upstream responded 429 Too Many Requests","job_id":"sync-10020","retry_after_s":30,"x_ratelimit_remaining":0}
+{"timestamp":"2026-12-23T08:03:21.002Z","level":"info","svc":"worker","event":"scheduling retry","job_id":"sync-10019","attempt":1,"delay_s":1,"ignored_retry_after_s":30}
+{"timestamp":"2026-12-23T08:03:22.010Z","level":"warning","svc":"worker","event":"upstream responded 429 Too Many Requests","job_id":"sync-10019","retry_after_s":28,"x_ratelimit_remaining":0}
+{"timestamp":"2026-12-23T08:03:22.013Z","level":"info","svc":"worker","event":"scheduling retry","job_id":"sync-10019","attempt":2,"delay_s":2,"ignored_retry_after_s":28}
+{"timestamp":"2026-12-23T08:03:25.090Z","level":"warning","svc":"worker","event":"upstream responded 429 Too Many Requests","job_id":"sync-10031","retry_after_s":25,"x_ratelimit_remaining":0}
+{"timestamp":"2026-12-23T08:04:00.000Z","level":"debug","svc":"worker","event":"queue depth","depth":2310}
+{"timestamp":"2026-12-23T08:04:30.664Z","level":"error","svc":"worker","event":"job failed after max retries","job_id":"sync-10019","attempts":5,"last_status":429,"error":"RateLimitExceeded: api.crmhub.example quota 600 req/min exceeded"}
+{"timestamp":"2026-12-23T08:04:31.200Z","level":"error","svc":"worker","event":"job failed after max retries","job_id":"sync-10020","attempts":5,"last_status":429,"error":"RateLimitExceeded: api.crmhub.example quota 600 req/min exceeded"}
+{"timestamp":"2026-12-23T08:05:00.000Z","level":"warning","svc":"worker","event":"queue backlog growing","depth":3962,"oldest_job_age_s":118}
+{"timestamp":"2026-12-23T08:05:45.090Z","level":"error","svc":"worker","event":"job failed after max retries","job_id":"sync-10031","attempts":5,"last_status":429,"error":"RateLimitExceeded: api.crmhub.example quota 600 req/min exceeded"}
+{"timestamp":"2026-12-23T08:06:00.000Z","level":"debug","svc":"worker","event":"queue depth","depth":4610}
+{"timestamp":"2026-12-23T08:06:12.408Z","level":"info","svc":"worker","event":"job completed","job_id":"sync-10040","upstream":"api.crmhub.example","duration_ms":2210}
+{"timestamp":"2026-12-23T08:07:12.553Z","level":"error","svc":"worker","event":"unhandled exception in job","job_id":"sync-10044","exc_info":"Traceback (most recent call last):\n  File \"/app/sync/client.py\", line 77, in push\n    resp.raise_for_status()\nhttpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.crmhub.example/v3/contacts'"}
+{"timestamp":"2026-12-23T08:08:00.000Z","level":"warning","svc":"worker","event":"queue backlog growing","depth":5231,"oldest_job_age_s":295}
+{"timestamp":"2026-12-23T08:09:30.410Z","level":"critical","svc":"worker","event":"dead-letter queue threshold exceeded","dlq_size":250,"threshold":200}
+{"timestamp":"2026-12-23T08:10:00.000Z","level":"info","svc":"scheduler","event":"skipping enqueue, queue over high-water mark","depth":5840}
+{"timestamp":"2026-12-23T08:11:00.000Z","level":"warning","svc":"worker","event":"queue backlog growing","depth":5790,"oldest_job_age_s":475}

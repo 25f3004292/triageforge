@@ -1,0 +1,19 @@
+Dec 22 16:40:00 db-1 postgres[812]: LOG:  checkpoint starting: time
+Dec 22 16:40:04 db-1 postgres[812]: LOG:  checkpoint complete: wrote 2210 buffers (13.5%); 0 WAL file(s) added, 0 removed, 3 recycled
+Dec 22 16:41:30 db-1 postgres[1430]: LOG:  automatic vacuum of table "app.public.events": index scans: 1
+Dec 22 16:43:12 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Dec 22 16:44:51 db-1 postgres[812]: LOG:  checkpoint starting: wal
+Dec 22 16:45:20 db-1 postgres[812]: WARNING:  could not write to file "pg_wal/xlogtemp.812": No space left on device
+Dec 22 16:45:21 db-1 postgres[2077]: ERROR:  could not extend file "base/16384/24576.3": No space left on device
+Dec 22 16:45:21 db-1 postgres[2077]: HINT:  Check free disk space.
+Dec 22 16:45:22 db-1 postgres[2081]: ERROR:  could not extend file "base/16384/24576.3": No space left on device
+Dec 22 16:45:30 db-1 postgres[812]: PANIC:  could not write to file "pg_wal/xlogtemp.812": No space left on device
+Dec 22 16:45:30 db-1 postgres[790]: LOG:  WAL writer process (PID 812) was terminated by signal 6: Aborted
+Dec 22 16:45:30 db-1 postgres[790]: LOG:  terminating any other active server processes
+Dec 22 16:45:31 db-1 postgres[790]: LOG:  all server processes terminated; reinitializing
+Dec 22 16:45:32 db-1 postgres[2102]: LOG:  database system was interrupted; last known up at 2026-12-22 16:44:51 UTC
+Dec 22 16:45:33 db-1 postgres[2102]: FATAL:  could not write lock file "postmaster.pid": No space left on device
+Dec 22 16:45:33 db-1 postgres[790]: LOG:  startup process (PID 2102) exited with exit code 1
+Dec 22 16:45:33 db-1 postgres[790]: LOG:  aborting startup due to startup process failure
+Dec 22 16:45:34 db-1 systemd[1]: postgresql@16-main.service: Main process exited, code=exited, status=1/FAILURE
+Dec 22 16:45:34 db-1 systemd[1]: postgresql@16-main.service: Failed with result 'exit-code'.

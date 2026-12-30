@@ -1,0 +1,15 @@
+{"time":"2026-12-21T15:30:00.050Z","level":"info","service":"uploader","msg":"uploader 2.3.0 started","bucket":"acme-invoices-prod","region":"eu-west-1"}
+{"time":"2026-12-21T15:30:41.217Z","level":"info","service":"uploader","msg":"stored invoice PDF","key":"2026/12/inv-40118.pdf","bytes":84211,"duration_ms":143}
+{"time":"2026-12-21T15:31:20.884Z","level":"info","service":"uploader","msg":"stored invoice PDF","key":"2026/12/inv-40119.pdf","bytes":79002,"duration_ms":131}
+{"time":"2026-12-21T15:32:05.330Z","level":"info","service":"uploader","msg":"stored invoice PDF","key":"2026/12/inv-40120.pdf","bytes":91540,"duration_ms":152}
+{"time":"2026-12-21T15:33:00.000Z","level":"info","service":"deployer","msg":"rolling out uploader 2.4.0 (3 replicas)","changed":["S3_BUCKET"]}
+{"time":"2026-12-21T15:33:41.902Z","level":"info","service":"deployer","msg":"rollout of uploader 2.4.0 complete","ready":"3/3"}
+{"time":"2026-12-21T15:33:42.115Z","level":"info","service":"uploader","msg":"uploader 2.4.0 started","bucket":"acme-invoices-staging","region":"eu-west-1"}
+{"time":"2026-12-21T15:34:10.612Z","level":"error","service":"uploader","msg":"PutObject failed","key":"2026/12/inv-40121.pdf","error":"AccessDenied: User: arn:aws:sts::412907733120:assumed-role/uploader-prod/i-0b1c is not authorized to perform: s3:PutObject on resource: arn:aws:s3:::acme-invoices-staging/2026/12/inv-40121.pdf","status":403,"request_id":"7QH2Z9XK1B"}
+{"time":"2026-12-21T15:34:11.004Z","level":"warn","service":"uploader","msg":"retrying PutObject","key":"2026/12/inv-40121.pdf","attempt":2}
+{"time":"2026-12-21T15:34:12.450Z","level":"error","service":"uploader","msg":"PutObject failed","key":"2026/12/inv-40121.pdf","error":"AccessDenied: User: arn:aws:sts::412907733120:assumed-role/uploader-prod/i-0b1c is not authorized to perform: s3:PutObject on resource: arn:aws:s3:::acme-invoices-staging/2026/12/inv-40121.pdf","status":403,"request_id":"7QH2ZB04MM"}
+{"time":"2026-12-21T15:35:02.771Z","level":"error","service":"uploader","msg":"PutObject failed","key":"2026/12/inv-40122.pdf","error":"AccessDenied: User: arn:aws:sts::412907733120:assumed-role/uploader-prod/i-0b1c is not authorized to perform: s3:PutObject on resource: arn:aws:s3:::acme-invoices-staging/2026/12/inv-40122.pdf","status":403,"request_id":"9PL0R3XA77"}
+{"time":"2026-12-21T15:35:30.000Z","level":"info","service":"uploader","msg":"GET /healthz 200","duration_ms":2}
+{"time":"2026-12-21T15:36:15.318Z","level":"error","service":"uploader","msg":"invoice job moved to dead-letter queue","job_id":"inv-40121","attempts":5,"last_error":"AccessDenied on acme-invoices-staging"}
+{"time":"2026-12-21T15:37:00.000Z","level":"warn","service":"uploader","msg":"dead-letter queue growing","dlq_size":14}
+{"time":"2026-12-21T15:38:20.442Z","level":"error","service":"uploader","msg":"PutObject failed","key":"2026/12/inv-40130.pdf","error":"AccessDenied: User: arn:aws:sts::412907733120:assumed-role/uploader-prod/i-0b1c is not authorized to perform: s3:PutObject on resource: arn:aws:s3:::acme-invoices-staging/2026/12/inv-40130.pdf","status":403,"request_id":"2MD8W1QF05"}

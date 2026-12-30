@@ -1,0 +1,9 @@
+2026-12-19T09:00:00.004Z INFO [mysql] mysqld 8.0.40 ready for connections on port 3306
+2026-12-19T09:00:00.390Z INFO [mysql] Connection 112 established from 10.0.5.21 user=orders db=shop
+2026-12-19T09:03:14.402Z INFO [mysql] Connection 131 established from 10.0.5.21 user=orders db=shop
+2026-12-19T09:03:44.410Z WARN [mysql] slow_log: Query_time=30.008 Rows_examined=9184220 Rows_sent=412880 conn=131 full table scan on orders (no index used for lower(customer_email))
+2026-12-19T09:04:02.980Z WARN [mysql] slow_log: Query_time=18.236 Rows_examined=9184220 Rows_sent=412880 conn=134 full table scan on orders (no index used for lower(customer_email))
+2026-12-19T09:05:01.440Z WARN [mysql] slow_log: Query_time=21.874 Rows_examined=9184301 Rows_sent=412902 conn=137 full table scan on orders (no index used for lower(customer_email))
+2026-12-19T09:05:20.000Z INFO [mysql] Threads_running=16 Threads_connected=17 Innodb_row_lock_waits=48
+2026-12-19T09:07:15.896Z WARN [mysql] slow_log: Query_time=24.407 Rows_examined=9184377 Rows_sent=412950 conn=140 full table scan on orders (no index used for lower(customer_email))
+2026-12-19T09:08:30.000Z INFO [mysql] Threads_running=16 Threads_connected=17 Innodb_row_lock_waits=97

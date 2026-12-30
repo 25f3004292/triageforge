@@ -1,0 +1,39 @@
+{
+  "id": "fd-leak",
+  "title": "Gateway runs out of file descriptors after a release",
+  "rootCause": {
+    "category": "resource-exhaustion",
+    "service": "gateway",
+    "summary": "Gateway 5.3.0 opens a new upstream socket per request and never closes it, so it reaches its limit of 1024 open files and can no longer accept or open connections."
+  },
+  "services": [
+    "catalog",
+    "gateway"
+  ],
+  "files": {
+    "gateway.log": {
+      "entries": 10,
+      "errors": 4,
+      "firstTimestamp": "2026-12-08T08:00:02.110Z",
+      "lastTimestamp": "2026-12-08T08:27:30.440Z",
+      "services": [
+        "gateway"
+      ]
+    },
+    "catalog.log": {
+      "entries": 4,
+      "errors": 0,
+      "firstTimestamp": "2026-12-08T08:00:10.000Z",
+      "lastTimestamp": "2026-12-08T08:27:10.900Z",
+      "services": [
+        "catalog"
+      ]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-08T08:26:40.018Z",
+  "keyErrorSubstrings": [
+    "EMFILE",
+    "too many open files"
+  ],
+  "heldOut": true
+}

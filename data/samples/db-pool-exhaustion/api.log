@@ -1,0 +1,39 @@
+2026-12-20T10:00:01.000Z INFO [api] Starting orders-api v2.14.0 (commit 9f3c2ab) on host api-6c9d
+2026-12-20T10:00:01.412Z INFO [api] HikariPool-1 - Starting...
+2026-12-20T10:00:02.018Z INFO [api] HikariPool-1 - Start completed. maximumPoolSize=20
+2026-12-20T10:00:02.250Z INFO [api] Listening on 0.0.0.0:8080 with WORKERS=4
+2026-12-20T10:01:14.503Z INFO [api] GET /v1/orders 200 41ms
+2026-12-20T10:02:37.880Z INFO [api] POST /v1/orders 201 88ms
+2026-12-20T10:03:05.117Z DEBUG [api] cache hit ratio=0.93 window=60s
+2026-12-20T10:04:48.902Z INFO [api] GET /v1/orders/8812 200 23ms
+2026-12-20T10:05:00.000Z INFO [api] Received SIGHUP, reloading configuration
+2026-12-20T10:05:00.310Z INFO [api] Config reloaded: WORKERS=16 (was 4), DB_POOL_SIZE=20, DB_MAX_CONNECTIONS=200
+2026-12-20T10:05:01.004Z INFO [api] Spawned 12 additional workers, each with its own HikariPool
+2026-12-20T10:06:22.441Z INFO [api] GET /v1/orders 200 57ms
+2026-12-20T10:07:10.009Z WARN [api] HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m2s)
+2026-12-20T10:08:45.776Z WARN [api] Slow query: SELECT * FROM orders WHERE customer_id=$1 took 2140ms
+2026-12-20T10:09:12.000Z ERROR [api] Request failed: POST /v1/orders
+org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:613)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:161)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:476)
+	at com.shopco.orders.OrderService.create(OrderService.java:88)
+2026-12-20T10:09:13.250Z ERROR [api] HikariPool-9 - Exception during pool initialization
+2026-12-20T10:09:30.004Z ERROR [api] Request failed: GET /v1/orders
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+	at com.shopco.orders.OrderRepository.findAll(OrderRepository.java:41)
+Caused by: org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:613)
+	... 14 more
+2026-12-20T10:10:02.118Z WARN [api] GET /healthz 503 30002ms
+2026-12-20T10:10:40.551Z ERROR [api] Request failed: GET /v1/orders/8812
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+2026-12-20T10:11:15.903Z INFO [api] GET /v1/products 200 12ms (served from cache)
+2026-12-20T10:12:01.337Z ERROR [api] Request failed: POST /v1/orders
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+2026-12-20T10:13:20.000Z WARN [api] Circuit breaker 'orders-db' OPEN after 5 consecutive failures
+2026-12-20T10:14:59.000Z ERROR [api] 37 requests failed in the last 60s (error rate 41%)

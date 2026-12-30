@@ -1,0 +1,8 @@
+2026-12-11T19:10:00.000Z INFO [notifications] worker started, provider=https://mail-api.example.net timeout=8000ms
+2026-12-11T19:14:20.301Z INFO [notifications] sent receipt mail id=m-5510 in 220ms
+2026-12-11T19:18:02.440Z WARN [notifications] mail-api slow: 6100ms for id=m-5533
+2026-12-11T19:18:31.900Z ERROR [notifications] mail-api answered 502 Bad Gateway for id=m-5534
+2026-12-11T19:18:41.007Z ERROR [notifications] mail-api answered 502 Bad Gateway for id=m-5535
+2026-12-11T19:19:10.660Z ERROR [notifications] mail-api request timed out after 8000ms id=m-5536
+2026-12-11T19:20:00.015Z WARN [notifications] retry queue length=1840 (was 3)
+2026-12-11T19:21:12.350Z ERROR [notifications] mail-api answered 502 Bad Gateway for id=m-5534 (attempt 4)

@@ -1,0 +1,28 @@
+{
+  "id": "slow-sql",
+  "title": "Unindexed report query holds every DB connection in the orders pool",
+  "rootCause": {
+    "category": "resource-exhaustion",
+    "service": "orders",
+    "summary": "The customer-history report runs a full-table-scan query (LIKE on lower(customer_email), no index) that takes 18-30s, so its connections stay checked out until the 15-connection SQLAlchemy pool is exhausted and web requests time out waiting."
+  },
+  "services": ["mysql", "orders"],
+  "files": {
+    "mysql.log": {
+      "entries": 9,
+      "errors": 0,
+      "firstTimestamp": "2026-12-19T09:00:00.004Z",
+      "lastTimestamp": "2026-12-19T09:08:30.000Z",
+      "services": ["mysql"]
+    },
+    "orders.log": {
+      "entries": 19,
+      "errors": 5,
+      "firstTimestamp": "2026-12-19T09:00:00.118Z",
+      "lastTimestamp": "2026-12-19T09:09:00.000Z",
+      "services": ["orders"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-19T09:05:44.210Z",
+  "keyErrorSubstrings": ["QueuePool limit of size 10 overflow 5 reached", "db pool exhausted"]
+}

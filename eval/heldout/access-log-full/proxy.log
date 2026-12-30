@@ -1,0 +1,6 @@
+2026-12-15T03:00:00.000Z INFO [proxy] access log level set to debug, rotation=off path=/var/log/proxy
+2026-12-15T03:30:00.000Z DEBUG [proxy] volume /var/log 61% used
+2026-12-15T04:30:00.000Z WARN [proxy] volume /var/log 93% used, access.log is 37GB
+2026-12-15T04:58:21.610Z ERROR [proxy] write /var/log/proxy/access.log failed: No space left on device
+2026-12-15T04:58:25.002Z ERROR [proxy] upload buffer /var/log/proxy/tmp/0007 failed: No space left on device
+2026-12-15T04:59:40.330Z ERROR [proxy] PUT /files/a.zip 500: could not buffer the request

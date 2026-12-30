@@ -1,0 +1,10 @@
+2026-12-18T12:58:00.000Z INFO [redis] Redis version=7.2.4, bits=64, pid=1, just started
+2026-12-18T12:58:00.004Z INFO [redis] Server initialized, ready to accept connections tcp
+2026-12-18T13:00:00.610Z INFO [redis] Accepted client 10.0.7.31:50122 name=checkout-svc
+2026-12-18T13:02:58.410Z INFO [redis] Accepted client 10.0.7.40:41870 name=reports-cron
+2026-12-18T13:03:01.302Z WARN [redis] slowlog id=8812 duration=2814ms cmd="KEYS session:*" client=10.0.7.40:41870 name=reports-cron keys_scanned=4183022
+2026-12-18T13:03:04.511Z WARN [redis] slowlog id=8813 duration=2790ms cmd="KEYS cart:*" client=10.0.7.40:41870 name=reports-cron keys_scanned=4183022
+2026-12-18T13:04:01.960Z WARN [redis] slowlog id=8814 duration=2902ms cmd="KEYS session:*" client=10.0.7.40:41870 name=reports-cron keys_scanned=4183109
+2026-12-18T13:04:38.870Z WARN [redis] slowlog id=8815 duration=3100ms cmd="KEYS order:*" client=10.0.7.40:41870 name=reports-cron keys_scanned=4183140
+2026-12-18T13:05:30.004Z INFO [redis] latency monitor: event=command max_latency=3100ms threshold=100ms
+2026-12-18T13:05:58.220Z INFO [redis] Client 10.0.7.40:41870 name=reports-cron closed connection

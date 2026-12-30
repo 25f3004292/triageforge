@@ -1,0 +1,21 @@
+{
+  "id": "service-b-unavailable",
+  "title": "service-a fails because its upstream service-b has no healthy endpoints",
+  "rootCause": {
+    "category": "dependency",
+    "service": "service-a",
+    "summary": "service-a's inventory calls go to service-b, which has 0/2 ready endpoints (connection refused, health probe timeouts); service-a has no fallback, so every route that needs stock data returns 503 and the circuit breaker stays open."
+  },
+  "services": ["service-a"],
+  "files": {
+    "service-a.log": {
+      "entries": 20,
+      "errors": 7,
+      "firstTimestamp": "2026-12-22T07:10:00.000Z",
+      "lastTimestamp": "2026-12-22T07:17:00.000Z",
+      "services": ["service-a"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-22T07:13:02.000Z",
+  "keyErrorSubstrings": ["upstream service-b unavailable", "no healthy upstream"]
+}

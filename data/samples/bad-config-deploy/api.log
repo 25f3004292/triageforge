@@ -1,0 +1,30 @@
+{"level":30,"time":"2026-12-21T09:00:02.114Z","service":"api","pid":1,"hostname":"api-5f7c8","msg":"server listening","port":3000,"version":"4.8.1"}
+{"level":30,"time":"2026-12-21T09:00:02.301Z","service":"api","msg":"redis connected","host":"cache.internal","port":6379}
+{"level":30,"time":"2026-12-21T09:01:10.550Z","service":"api","msg":"request completed","method":"GET","path":"/api/session","status":200,"durationMs":8}
+{"level":30,"time":"2026-12-21T09:01:48.207Z","service":"api","msg":"request completed","method":"GET","path":"/api/products","status":200,"durationMs":17}
+{"level":30,"time":"2026-12-21T09:02:44.009Z","service":"api","msg":"request completed","method":"POST","path":"/api/cart","status":200,"durationMs":21}
+{"level":20,"time":"2026-12-21T09:03:12.700Z","service":"api","msg":"session cache hit","key":"sess:7f2a"}
+{"level":30,"time":"2026-12-21T09:03:40.932Z","service":"api","msg":"request completed","method":"GET","path":"/api/products/77","status":200,"durationMs":11}
+{"level":30,"time":"2026-12-21T09:04:21.006Z","service":"api","msg":"request completed","method":"POST","path":"/api/checkout","status":200,"durationMs":96}
+{"level":30,"time":"2026-12-21T09:04:58.118Z","service":"api","msg":"request completed","method":"GET","path":"/api/products","status":200,"durationMs":15}
+{"level":20,"time":"2026-12-21T09:05:30.000Z","service":"api","msg":"session cache stats","hits":1820,"misses":64}
+{"level":30,"time":"2026-12-21T09:06:00.002Z","service":"deployer","msg":"rolling out release api@4.8.2","changed":["REDIS_URL"],"strategy":"rolling"}
+{"level":30,"time":"2026-12-21T09:06:21.433Z","service":"api","pid":1,"hostname":"api-6b2d1","msg":"server listening","port":3000,"version":"4.8.2"}
+{"level":40,"time":"2026-12-21T09:06:21.980Z","service":"api","msg":"redis connection lost, reconnecting","host":"cache.internal","port":6380,"attempt":1}
+{"level":50,"time":"2026-12-21T09:06:22.004Z","service":"api","msg":"Redis connection error","err":{"type":"Error","message":"connect ECONNREFUSED 10.0.4.12:6380","code":"ECONNREFUSED"}}
+{"level":40,"time":"2026-12-21T09:06:23.010Z","service":"api","msg":"redis connection lost, reconnecting","host":"cache.internal","port":6380,"attempt":2}
+{"level":50,"time":"2026-12-21T09:06:25.015Z","service":"api","msg":"Redis connection error","err":{"type":"Error","message":"connect ECONNREFUSED 10.0.4.12:6380","code":"ECONNREFUSED"}}
+{"level":30,"time":"2026-12-21T09:06:30.120Z","service":"deployer","msg":"rollout complete","release":"api@4.8.2","replicas":3}
+{"level":50,"time":"2026-12-21T09:06:31.208Z","service":"api","msg":"request failed","method":"GET","path":"/api/session","status":500,"err":{"type":"MaxRetriesPerRequestError","message":"Reached the max retries per request limit (which is 20). Refer to \"maxRetriesPerRequest\" option for details."}}
+{"level":40,"time":"2026-12-21T09:06:40.771Z","service":"api","msg":"session store unavailable, falling back to anonymous session"}
+{"level":50,"time":"2026-12-21T09:07:02.330Z","service":"api","msg":"request failed","method":"POST","path":"/api/cart","status":500,"err":{"type":"MaxRetriesPerRequestError","message":"Reached the max retries per request limit (which is 20). Refer to \"maxRetriesPerRequest\" option for details."}}
+{"level":30,"time":"2026-12-21T09:07:15.004Z","service":"api","msg":"request completed","method":"GET","path":"/api/products","status":200,"durationMs":19}
+{"level":50,"time":"2026-12-21T09:08:01.660Z","service":"api","msg":"Redis connection error","err":{"type":"Error","message":"connect ECONNREFUSED 10.0.4.12:6380","code":"ECONNREFUSED"}}
+{"level":40,"time":"2026-12-21T09:08:30.000Z","service":"api","msg":"health check degraded","checks":{"db":"ok","redis":"fail"}}
+{"level":30,"time":"2026-12-21T09:08:44.510Z","service":"api","msg":"request completed","method":"GET","path":"/api/products/12","status":200,"durationMs":14}
+{"level":50,"time":"2026-12-21T09:09:12.912Z","service":"api","msg":"request failed","method":"POST","path":"/api/checkout","status":500,"err":{"type":"MaxRetriesPerRequestError","message":"Reached the max retries per request limit (which is 20). Refer to \"maxRetriesPerRequest\" option for details."}}
+{"level":40,"time":"2026-12-21T09:09:40.300Z","service":"api","msg":"redis connection lost, reconnecting","host":"cache.internal","port":6380,"attempt":31}
+{"level":60,"time":"2026-12-21T09:10:00.001Z","service":"api","msg":"too many consecutive redis failures, marking instance not ready","failures":42}
+{"level":40,"time":"2026-12-21T09:10:30.448Z","service":"api","msg":"readiness probe failing","path":"/api/health"}
+{"level":50,"time":"2026-12-21T09:11:05.090Z","service":"api","msg":"request failed","method":"GET","path":"/api/session","status":500,"err":{"type":"MaxRetriesPerRequestError","message":"Reached the max retries per request limit (which is 20). Refer to \"maxRetriesPerRequest\" option for details."}}
+{"level":30,"time":"2026-12-21T09:11:40.000Z","service":"api","msg":"request completed","method":"GET","path":"/api/products","status":200,"durationMs":22}

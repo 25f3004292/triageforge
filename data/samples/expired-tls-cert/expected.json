@@ -1,0 +1,35 @@
+{
+  "id": "expired-tls-cert",
+  "title": "Payments TLS certificate expired at midnight",
+  "rootCause": {
+    "category": "certificate",
+    "service": "payments",
+    "summary": "The payments service certificate expired at 2026-12-22T00:00:00Z after auto-renewal failed, so the gateway rejects every upstream TLS handshake and returns 502."
+  },
+  "services": ["gateway", "payments"],
+  "files": {
+    "gateway-access.log": {
+      "entries": 15,
+      "errors": 6,
+      "firstTimestamp": "2026-12-21T23:55:02.000Z",
+      "lastTimestamp": "2026-12-22T00:09:02.000Z",
+      "services": ["gateway"]
+    },
+    "gateway-error.log": {
+      "entries": 8,
+      "errors": 6,
+      "firstTimestamp": "2026-12-21T23:50:00.000Z",
+      "lastTimestamp": "2026-12-22T00:09:02.000Z",
+      "services": ["gateway"]
+    },
+    "payments.log": {
+      "entries": 12,
+      "errors": 5,
+      "firstTimestamp": "2026-12-21T23:55:00.004Z",
+      "lastTimestamp": "2026-12-22T00:09:02.700Z",
+      "services": ["payments"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-22T00:00:04.000Z",
+  "keyErrorSubstrings": ["certificate has expired", "tls: bad certificate"]
+}

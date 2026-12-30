@@ -1,0 +1,4 @@
+2026-12-14T10:20:33.000Z WARN [web] search took 4200ms
+2026-12-14T10:20:59.310Z ERROR [web] GET /shop/find failed: connection refused by search:9200
+2026-12-14T10:21:01.020Z ERROR [web] GET /shop/find failed: connection refused by search:9200
+2026-12-14T10:22:30.440Z ERROR [web] GET /shop/find failed: connection reset by search:9200

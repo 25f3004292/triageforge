@@ -1,0 +1,28 @@
+{
+  "id": "db-pool-exhaustion",
+  "title": "Postgres connection pool exhausted after worker count raised",
+  "rootCause": {
+    "category": "resource-exhaustion",
+    "service": "api",
+    "summary": "A config reload raised WORKERS from 4 to 16 with a pool of 20 each (320 connections), exceeding Postgres max_connections=200."
+  },
+  "services": ["api", "db"],
+  "files": {
+    "api.log": {
+      "entries": 23,
+      "errors": 6,
+      "firstTimestamp": "2026-12-20T10:00:01.000Z",
+      "lastTimestamp": "2026-12-20T10:14:59.000Z",
+      "services": ["api"]
+    },
+    "db.log": {
+      "entries": 19,
+      "errors": 6,
+      "firstTimestamp": "2026-12-20T10:00:00.512Z",
+      "lastTimestamp": "2026-12-20T10:14:30.000Z",
+      "services": ["db"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-20T10:09:11.870Z",
+  "keyErrorSubstrings": ["remaining connection slots are reserved", "Connection is not available"]
+}

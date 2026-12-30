@@ -1,0 +1,28 @@
+{
+  "id": "redis-timeout",
+  "title": "Redis blocked by KEYS scans, checkout commands time out",
+  "rootCause": {
+    "category": "dependency",
+    "service": "checkout",
+    "summary": "A reports-cron client runs KEYS over 4M keys on the shared redis-cache, blocking Redis for about 3s per call, so checkout's 500ms Redis commands time out and cart and checkout requests fail."
+  },
+  "services": ["checkout", "redis"],
+  "files": {
+    "checkout.log": {
+      "entries": 17,
+      "errors": 5,
+      "firstTimestamp": "2026-12-18T13:00:00.204Z",
+      "lastTimestamp": "2026-12-18T13:06:45.509Z",
+      "services": ["checkout"]
+    },
+    "redis.log": {
+      "entries": 10,
+      "errors": 0,
+      "firstTimestamp": "2026-12-18T12:58:00.000Z",
+      "lastTimestamp": "2026-12-18T13:05:58.220Z",
+      "services": ["redis"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-18T13:03:01.940Z",
+  "keyErrorSubstrings": ["Command timed out after 500ms", "MaxRetriesPerRequestError"]
+}

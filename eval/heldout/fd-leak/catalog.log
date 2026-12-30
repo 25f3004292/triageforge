@@ -1,0 +1,4 @@
+2026-12-08T08:00:10.000Z INFO [catalog] ready, db pool 4/20 in use
+2026-12-08T08:12:20.310Z INFO [catalog] GET /items 200 12ms
+2026-12-08T08:26:20.107Z INFO [catalog] GET /items 200 11ms
+2026-12-08T08:27:10.900Z WARN [catalog] no requests for 30s, 380 idle inbound connections from gateway

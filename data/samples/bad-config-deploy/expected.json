@@ -1,0 +1,21 @@
+{
+  "id": "bad-config-deploy",
+  "title": "Release 4.8.2 points REDIS_URL at the wrong port",
+  "rootCause": {
+    "category": "config",
+    "service": "api",
+    "summary": "The 4.8.2 rollout changed REDIS_URL from port 6379 to 6380, where nothing listens, so every cache and session call fails with ECONNREFUSED."
+  },
+  "services": ["api", "deployer"],
+  "files": {
+    "api.log": {
+      "entries": 30,
+      "errors": 8,
+      "firstTimestamp": "2026-12-21T09:00:02.114Z",
+      "lastTimestamp": "2026-12-21T09:11:40.000Z",
+      "services": ["api", "deployer"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-21T09:06:22.004Z",
+  "keyErrorSubstrings": ["ECONNREFUSED 10.0.4.12:6380", "MaxRetriesPerRequestError"]
+}

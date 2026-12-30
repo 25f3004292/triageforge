@@ -1,0 +1,28 @@
+{
+  "id": "disk-full",
+  "title": "Shared /var/lib volume fills up and Postgres PANICs",
+  "rootCause": {
+    "category": "disk",
+    "service": "app",
+    "summary": "An export job with cleanup disabled wrote 18GB to the shared /var/lib volume, leaving no space for Postgres WAL and data writes, so the database crashed and could not restart."
+  },
+  "services": ["app", "postgres", "systemd"],
+  "files": {
+    "db.log": {
+      "entries": 19,
+      "errors": 4,
+      "firstTimestamp": "2026-12-22T16:40:00.000Z",
+      "lastTimestamp": "2026-12-22T16:45:34.000Z",
+      "services": ["postgres", "systemd"]
+    },
+    "app.log": {
+      "entries": 13,
+      "errors": 5,
+      "firstTimestamp": "2026-12-22T16:40:10.021Z",
+      "lastTimestamp": "2026-12-22T16:47:15.500Z",
+      "services": ["app"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-22T16:45:21.000Z",
+  "keyErrorSubstrings": ["No space left on device", "OSError: [Errno 28]"]
+}

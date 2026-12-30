@@ -1,0 +1,17 @@
+Dec 20 14:20:00 node-3 kubelet[1187]: I1220 14:20:00.512330    1187 kubelet.go:2412] "SyncLoop UPDATE" source="api" pods=["jobs/report-worker-7d9f"]
+Dec 20 14:20:01 node-3 containerd[902]: time="2026-12-20T14:20:01Z" level=info msg="StartContainer for \"worker\" returns successfully"
+Dec 20 14:22:00 node-3 systemd[1]: Started Session 412 of user core.
+Dec 20 14:23:30 node-3 kubelet[1187]: W1220 14:23:30.118201    1187 eviction_manager.go:351] "Eviction manager: pod is approaching memory limit" pod="jobs/report-worker-7d9f" usage="1.45Gi" limit="2Gi"
+Dec 20 14:25:05 node-3 kernel: python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=999
+Dec 20 14:25:05 node-3 kernel: CPU: 2 PID: 23817 Comm: python3 Not tainted 6.1.0-18-cloud-amd64 #1 Debian 6.1.76-1
+Dec 20 14:25:05 node-3 kernel: memory: usage 2097152kB, limit 2097152kB, failcnt 1843
+Dec 20 14:25:05 node-3 kernel: Memory cgroup out of memory: Killed process 23817 (python3) total-vm:2683444kB, anon-rss:2081220kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4312kB oom_score_adj:999
+Dec 20 14:25:05 node-3 kernel: oom_reaper: reaped process 23817 (python3), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB
+Dec 20 14:25:06 node-3 kubelet[1187]: I1220 14:25:06.004112    1187 kuberuntime_container.go:745] "Container exited" pod="jobs/report-worker-7d9f" container="worker" exitCode=137 reason="OOMKilled"
+Dec 20 14:25:19 node-3 kubelet[1187]: I1220 14:25:19.660021    1187 kubelet.go:2448] "SyncLoop (PLEG): event for pod" pod="jobs/report-worker-7d9f" event={"Type":"ContainerStarted"}
+Dec 20 14:27:30 node-3 kubelet[1187]: W1220 14:27:30.441090    1187 eviction_manager.go:351] "Eviction manager: pod is approaching memory limit" pod="jobs/report-worker-7d9f" usage="1.52Gi" limit="2Gi"
+Dec 20 14:27:55 node-3 kernel: python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=999
+Dec 20 14:27:55 node-3 kernel: Memory cgroup out of memory: Killed process 24410 (python3) total-vm:2690012kB, anon-rss:2084116kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4320kB oom_score_adj:999
+Dec 20 14:27:56 node-3 kubelet[1187]: I1220 14:27:56.210334    1187 kuberuntime_container.go:745] "Container exited" pod="jobs/report-worker-7d9f" container="worker" exitCode=137 reason="OOMKilled"
+Dec 20 14:27:56 node-3 kubelet[1187]: E1220 14:27:56.402118    1187 pod_workers.go:1300] "Error syncing pod, skipping" err="failed to \"StartContainer\" for \"worker\" with CrashLoopBackOff: \"back-off 10s restarting failed container\"" pod="jobs/report-worker-7d9f"
+Dec 20 14:28:12 node-3 kubelet[1187]: I1220 14:28:12.887001    1187 kubelet.go:2448] "SyncLoop (PLEG): event for pod" pod="jobs/report-worker-7d9f" event={"Type":"ContainerStarted"}

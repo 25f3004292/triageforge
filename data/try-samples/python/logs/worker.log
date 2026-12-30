@@ -1,0 +1,14 @@
+2026-12-22 03:00:00,011 INFO [billing] billing worker started queue=queue.json invoices=4
+2026-12-22 03:00:00,084 INFO [billing] invoice built customer=acme-labs total=29.00
+2026-12-22 03:00:00,121 INFO [billing] invoice built customer=river-studio total=9.00
+2026-12-22 03:00:00,162 ERROR [billing] invoice failed customer=north-bakery
+Traceback (most recent call last):
+  File "app/main.py", line 17, in run
+    result = build_invoice(invoice)
+  File "app/billing.py", line 23, in build_invoice
+    "per_seat": per_seat_amount(invoice),
+  File "app/billing.py", line 16, in per_seat_amount
+    return round(total / len(active), 2)
+ZeroDivisionError: float division by zero
+2026-12-22 03:00:00,201 INFO [billing] invoice built customer=hill-tutors total=99.00
+2026-12-22 03:00:00,203 WARN [billing] 1 of 4 invoices failed; it stays in the queue for the next run

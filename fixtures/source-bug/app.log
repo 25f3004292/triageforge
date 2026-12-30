@@ -1,0 +1,12 @@
+2026-12-21T09:00:00.000Z INFO [checkout] Starting checkout-api v1.4.2 on port 3000
+2026-12-21T09:00:05.120Z INFO [checkout] POST /api/orders 201 34ms
+2026-12-21T09:01:12.441Z INFO [checkout] GET /api/orders/1182 200 8ms
+2026-12-21T09:01:40.902Z INFO [checkout] POST /api/orders 201 29ms
+2026-12-21T09:02:30.007Z ERROR [checkout] POST /api/orders 500 TypeError: Cannot read properties of undefined (reading 'percent')
+    at orderTotal (/app/src/orders/total.js:7:39)
+    at createOrder (/app/src/server.js:12:13)
+2026-12-21T09:02:58.311Z INFO [checkout] POST /api/orders 201 31ms
+2026-12-21T09:03:14.550Z ERROR [checkout] POST /api/orders 500 TypeError: Cannot read properties of undefined (reading 'percent')
+    at orderTotal (/app/src/orders/total.js:7:39)
+    at createOrder (/app/src/server.js:12:13)
+2026-12-21T09:04:02.118Z WARN [checkout] 2 of the last 5 order requests failed with status 500

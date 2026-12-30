@@ -1,0 +1,38 @@
+{
+  "id": "access-log-full",
+  "title": "Debug access logs fill the volume of the proxy",
+  "rootCause": {
+    "category": "disk",
+    "service": "proxy",
+    "summary": "The proxy writes debug access logs without rotation until its /var/log volume is full, so it can no longer write temporary files and uploads fail."
+  },
+  "services": [
+    "files",
+    "proxy"
+  ],
+  "files": {
+    "proxy.log": {
+      "entries": 6,
+      "errors": 3,
+      "firstTimestamp": "2026-12-15T03:00:00.000Z",
+      "lastTimestamp": "2026-12-15T04:59:40.330Z",
+      "services": [
+        "proxy"
+      ]
+    },
+    "files.log": {
+      "entries": 3,
+      "errors": 0,
+      "firstTimestamp": "2026-12-15T04:50:10.000Z",
+      "lastTimestamp": "2026-12-15T05:01:12.440Z",
+      "services": [
+        "files"
+      ]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-15T04:58:21.610Z",
+  "keyErrorSubstrings": [
+    "No space left on device"
+  ],
+  "heldOut": true
+}

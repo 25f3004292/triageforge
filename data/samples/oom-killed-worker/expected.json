@@ -1,0 +1,28 @@
+{
+  "id": "oom-killed-worker",
+  "title": "Report worker memory leak triggers the kernel OOM killer",
+  "rootCause": {
+    "category": "memory",
+    "service": "worker",
+    "summary": "An unbounded in-process _ROW_CACHE grows with every report until the container hits its 2Gi cgroup limit and the kernel OOM killer restarts it."
+  },
+  "services": ["containerd", "kernel", "kubelet", "systemd", "worker"],
+  "files": {
+    "worker.log": {
+      "entries": 18,
+      "errors": 2,
+      "firstTimestamp": "2026-12-20T14:20:01.104Z",
+      "lastTimestamp": "2026-12-20T14:28:14.118Z",
+      "services": ["worker"]
+    },
+    "system.log": {
+      "entries": 17,
+      "errors": 5,
+      "firstTimestamp": "2026-12-20T14:20:00.000Z",
+      "lastTimestamp": "2026-12-20T14:28:12.000Z",
+      "services": ["containerd", "kernel", "kubelet", "systemd"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-20T14:25:02.540Z",
+  "keyErrorSubstrings": ["Memory cgroup out of memory", "Killed process", "MemoryError"]
+}

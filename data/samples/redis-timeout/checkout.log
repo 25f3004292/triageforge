@@ -1,0 +1,26 @@
+2026-12-18T13:00:00.204Z INFO [checkout] checkout-svc v3.9.1 listening on :8443 (node 22.11)
+2026-12-18T13:00:00.611Z INFO [checkout] connected to upstream redis-cache at 10.0.7.15:6379 (commandTimeout=500ms, maxRetriesPerRequest=2)
+2026-12-18T13:00:42.119Z INFO [checkout] POST /api/cart/items 200 18ms
+2026-12-18T13:01:15.880Z INFO [checkout] GET /api/cart 200 9ms
+2026-12-18T13:01:57.302Z INFO [checkout] POST /api/checkout 201 142ms order=ord_88123
+2026-12-18T13:02:30.045Z DEBUG [checkout] session cache hit ratio=0.97 window=60s
+2026-12-18T13:03:01.512Z WARN [checkout] slow upstream call: redis-cache GET cart:u_51207 took 2790ms
+2026-12-18T13:03:01.940Z ERROR [checkout] GET /api/cart failed: upstream redis-cache timed out
+TimeoutError: Command timed out after 500ms (GET cart:u_51290)
+    at Timeout._onTimeout (/app/node_modules/ioredis/built/Command.js:192:33)
+    at listOnTimeout (node:internal/timers:594:17)
+2026-12-18T13:03:02.204Z ERROR [checkout] POST /api/checkout failed: upstream redis-cache timed out
+TimeoutError: Command timed out after 500ms (HGETALL session:s_9f31c)
+    at Timeout._onTimeout (/app/node_modules/ioredis/built/Command.js:192:33)
+2026-12-18T13:03:03.776Z WARN [checkout] retrying upstream redis-cache command HGETALL session:s_9f31c (attempt 2/2)
+2026-12-18T13:03:05.118Z ERROR [checkout] POST /api/checkout failed after retries
+MaxRetriesPerRequestError: Reached the max retries per request limit (which is 2). Refer to "maxRetriesPerRequest" option for details.
+    at Socket.<anonymous> (/app/node_modules/ioredis/built/redis/event_handler.js:182:37)
+2026-12-18T13:03:30.000Z INFO [checkout] GET /api/health 200 3ms
+2026-12-18T13:04:02.871Z ERROR [checkout] GET /api/cart failed: upstream redis-cache timed out
+TimeoutError: Command timed out after 500ms (GET cart:u_40118)
+    at Timeout._onTimeout (/app/node_modules/ioredis/built/Command.js:192:33)
+2026-12-18T13:04:40.300Z WARN [checkout] slow upstream call: redis-cache HGETALL session:s_11ab0 took 3105ms
+2026-12-18T13:05:11.664Z ERROR [checkout] 214 of 512 requests failed in the last 60s (error rate 42%), top cause: redis-cache command timeouts
+2026-12-18T13:06:00.000Z INFO [checkout] GET /api/catalog 200 22ms (no cache)
+2026-12-18T13:06:45.509Z INFO [checkout] POST /api/cart/items 200 31ms

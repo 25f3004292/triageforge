@@ -1,0 +1,10 @@
+2026-12-08T08:00:02.110Z INFO [gateway] gateway 5.3.0 deployed (was 5.2.4), nofile limit=1024
+2026-12-08T08:00:03.004Z INFO [gateway] listening on :8080, upstreams: users, catalog
+2026-12-08T08:04:10.551Z INFO [gateway] GET /catalog/items 200 31ms
+2026-12-08T08:12:44.090Z DEBUG [gateway] open handles=412 idle upstream sockets=398
+2026-12-08T08:21:03.702Z WARN [gateway] open handles=871 idle upstream sockets=855, keep-alive agent created per request
+2026-12-08T08:26:40.018Z ERROR [gateway] accept failed: EMFILE: too many open files
+2026-12-08T08:26:40.951Z ERROR [gateway] proxy to catalog failed: connect EMFILE 10.2.0.14:7000
+2026-12-08T08:26:42.300Z ERROR [gateway] proxy to users failed: connect EMFILE 10.2.0.11:7000
+2026-12-08T08:27:05.120Z ERROR [gateway] accept failed: EMFILE: too many open files
+2026-12-08T08:27:30.440Z WARN [gateway] health check slow: 4100ms

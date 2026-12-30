@@ -1,0 +1,11 @@
+diff --git a/deploy/uploader/values-prod.yaml b/deploy/uploader/values-prod.yaml
+index 4be21c0..9a7f3d2 100644
+--- a/deploy/uploader/values-prod.yaml
++++ b/deploy/uploader/values-prod.yaml
+@@ -12,5 +12,5 @@ env:
+   AWS_REGION: eu-west-1
+-  S3_BUCKET: acme-invoices-prod
++  S3_BUCKET: acme-invoices-staging
+   S3_PREFIX: "2026/"
+   AWS_ROLE_ARN: arn:aws:iam::412907733120:role/uploader-prod
+   UPLOAD_TIMEOUT_MS: "10000"

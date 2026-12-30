@@ -1,0 +1,19 @@
+2026-12-20 10:00:00.512 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 10:00:01.733 UTC [2211] LOG:  connection received: host=10.0.3.14 port=51544
+2026-12-20 10:00:01.740 UTC [2211] LOG:  connection authorized: user=orders database=orders
+2026-12-20 10:02:00.004 UTC [1904] LOG:  checkpoint starting: time
+2026-12-20 10:02:03.118 UTC [1904] LOG:  checkpoint complete: wrote 412 buffers (2.5%); 0 WAL file(s) added, 0 removed, 1 recycled
+2026-12-20 10:05:01.220 UTC [2390] LOG:  connection received: host=10.0.3.14 port=52010
+2026-12-20 10:05:01.902 UTC [2391] LOG:  connection received: host=10.0.3.14 port=52011
+2026-12-20 10:06:30.441 UTC [2420] LOG:  connection authorized: user=orders database=orders
+2026-12-20 10:07:59.016 UTC [2508] WARNING:  connection count 194 is close to max_connections=200
+2026-12-20 10:08:44.903 UTC [2471] LOG:  duration: 2139.882 ms  statement: SELECT * FROM orders WHERE customer_id=$1
+2026-12-20 10:09:11.870 UTC [2533] FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-12-20 10:09:11.991 UTC [2534] FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-12-20 10:09:29.402 UTC [2560] FATAL:  sorry, too many clients already
+2026-12-20 10:10:40.118 UTC [2601] FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-12-20 10:11:02.004 UTC [1904] LOG:  checkpoint starting: time
+2026-12-20 10:11:04.660 UTC [1904] LOG:  checkpoint complete: wrote 198 buffers (1.2%); 0 WAL file(s) added, 0 removed, 0 recycled
+2026-12-20 10:12:00.950 UTC [2655] FATAL:  sorry, too many clients already
+2026-12-20 10:13:45.300 UTC [2702] FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-12-20 10:14:30.000 UTC [2731] LOG:  connection received: host=10.0.3.22 port=40112

@@ -1,0 +1,23 @@
+2026-12-19 09:00:00,118 INFO [orders] Starting orders service 5.2.0 with gunicorn (workers=4, threads=8)
+2026-12-19 09:00:00,402 INFO [orders] SQLAlchemy engine created: pool_size=10 max_overflow=5 pool_timeout=30s
+2026-12-19 09:00:31,770 INFO [orders] GET /orders/recent 200 34ms
+2026-12-19 09:01:12,018 INFO [orders] POST /orders 201 61ms
+2026-12-19 09:01:50,553 INFO [orders] GET /orders/search?q=lamp 200 48ms
+2026-12-19 09:02:30,000 DEBUG [orders] db pool status: checked_out=3 overflow=0 size=10
+2026-12-19 09:03:14,331 INFO [orders] GET /reports/customer-history?customer=all 202 accepted job=rep_771
+2026-12-19 09:04:02,987 WARN [orders] slow query 18240ms: SELECT o.*, li.* FROM orders o JOIN line_items li ON li.order_id = o.id WHERE lower(o.customer_email) LIKE '%@%' ORDER BY o.created_at
+2026-12-19 09:04:30,000 DEBUG [orders] db pool status: checked_out=14 overflow=4 size=10
+2026-12-19 09:05:01,442 WARN [orders] slow query 21877ms: SELECT o.*, li.* FROM orders o JOIN line_items li ON li.order_id = o.id WHERE lower(o.customer_email) LIKE '%@%' ORDER BY o.created_at
+2026-12-19 09:05:30,000 WARN [orders] db pool exhausted: checked_out=15 overflow=5 size=10, 9 requests waiting
+2026-12-19 09:05:44,210 ERROR [orders] GET /orders/recent 500
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 5 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+2026-12-19 09:06:02,871 ERROR [orders] POST /orders 500
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 5 reached, connection timed out, timeout 30.00
+2026-12-19 09:06:20,005 WARN [orders] GET /healthz 503 30011ms: database check hit pool timeout
+2026-12-19 09:06:41,330 ERROR [orders] GET /orders/search?q=desk 500
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 5 reached, connection timed out, timeout 30.00
+2026-12-19 09:07:15,900 WARN [orders] slow query 24410ms: SELECT o.*, li.* FROM orders o JOIN line_items li ON li.order_id = o.id WHERE lower(o.customer_email) LIKE '%@%' ORDER BY o.created_at
+2026-12-19 09:07:30,000 ERROR [orders] db pool exhausted: 15/15 connections checked out by report job rep_771 and web requests, 37 requests waiting
+2026-12-19 09:08:02,118 ERROR [orders] POST /orders 500
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 5 reached, connection timed out, timeout 30.00
+2026-12-19 09:09:00,000 INFO [orders] GET /static/app.css 200 2ms

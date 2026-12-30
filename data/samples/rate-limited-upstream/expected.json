@@ -1,0 +1,21 @@
+{
+  "id": "rate-limited-upstream",
+  "title": "CRM API rate limit (429) backs up the sync queue",
+  "rootCause": {
+    "category": "dependency",
+    "service": "worker",
+    "summary": "A 5000-job backfill pushed the worker past the CRM API quota of 600 req/min; retries ignore Retry-After, so jobs exhaust their attempts and the queue and dead-letter queue grow."
+  },
+  "services": ["scheduler", "worker"],
+  "files": {
+    "worker.log": {
+      "entries": 30,
+      "errors": 5,
+      "firstTimestamp": "2026-12-23T08:00:00.120Z",
+      "lastTimestamp": "2026-12-23T08:11:00.000Z",
+      "services": ["scheduler", "worker"]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-23T08:04:30.664Z",
+  "keyErrorSubstrings": ["429", "RateLimitExceeded"]
+}

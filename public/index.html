@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TriageForge</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>TriageForge</h1>
+      <p class="tagline">Multi-agent incident triage</p>
+    </div>
+    <span class="badge mode-badge" id="mode-badge" data-testid="mode-badge" data-mode="unknown">checking…</span>
+  </header>
+
+  <section class="setup-panel" id="setup-panel" data-testid="setup-panel" role="alert" hidden>
+    <h2>Gemini API key needed</h2>
+    <p id="setup-text"></p>
+  </section>
+
+  <main class="layout">
+    <section class="panel input-panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">Logs</h2>
+
+      <aside class="privacy-notice" id="privacy-notice" data-testid="privacy-notice" aria-label="Privacy">
+        <p class="privacy-title">Before you run</p>
+        <ul>
+          <li>The logs, and in Logs + code mode any source files you add, are sent to Google Gemini.</li>
+          <li>Secrets, e-mail addresses and IP addresses are masked before anything is sent. Masking is pattern-based and can miss things.</li>
+          <li>On Gemini's free tier, Google may use what is sent to improve its products.</li>
+          <li>Don't paste or upload anything you are not allowed to share.</li>
+        </ul>
+      </aside>
+      <p class="hint limits-info" id="limits-info" data-testid="limits-info"></p>
+
+      <div class="field" id="try-sample-field" data-testid="try-sample-field">
+        <p class="field-title">Try a sample</p>
+        <div class="row">
+          <button type="button" id="try-sample-node-ts" data-testid="try-sample-node-ts" data-try-sample="node-ts" class="secondary">Try a sample: Node/TypeScript</button>
+          <button type="button" id="try-sample-python" data-testid="try-sample-python" data-try-sample="python" class="secondary">Try a sample: Python</button>
+        </div>
+        <p class="hint" id="try-sample-status" data-testid="try-sample-status"></p>
+        <ul id="try-sample-files" data-testid="try-sample-files"></ul>
+        <p class="hint">Loads a small bundled project and its failing log in Logs + code mode. Nothing runs until you press Run triage; then the logs and code are sent to Google Gemini (on the free tier Google may use what is sent to improve its products).</p>
+      </div>
+
+      <div class="field">
+        <label for="sample-select">Bundled sample</label>
+        <div class="row">
+          <select id="sample-select" data-testid="sample-select">
+            <option value="">Loading samples…</option>
+          </select>
+          <button type="button" id="load-sample" class="secondary" data-testid="load-sample">Load</button>
+        </div>
+        <p class="hint" id="loaded-sample" data-testid="loaded-sample"></p>
+      </div>
+
+      <div class="field">
+        <label for="file-input">Upload log files</label>
+        <input type="file" id="file-input" data-testid="file-input" multiple>
+      </div>
+
+      <div class="field">
+        <label for="paste-input">Or paste logs <span class="hint-inline">(sent as pasted.log)</span></label>
+        <textarea id="paste-input" data-testid="paste-input" rows="6" spellcheck="false" placeholder="2026-12-22T16:45:21Z ERROR app: ..."></textarea>
+      </div>
+
+      <div class="field">
+        <fieldset class="send-mode" id="send-mode" data-testid="send-mode">
+          <legend>What to send</legend>
+          <label><input type="radio" name="send-mode" id="mode-logs-code" data-testid="mode-logs-code" value="logs-code" checked> Logs + code</label>
+          <label><input type="radio" name="send-mode" id="mode-logs-only" data-testid="mode-logs-only" value="logs-only"> Logs only</label>
+        </fieldset>
+        <p class="hint" id="code-gemini-note" data-testid="code-gemini-note">In Logs + code mode the source files you add are sent to Google Gemini (masked the same pattern-based way as the logs). On Gemini's free tier, Google may use what is sent to improve its products. Choose Logs only to send no code.</p>
+        <label for="source-input" id="upload-code" data-testid="upload-code">Upload code <span class="hint-inline">(source files or a .zip of your project; optional, used in Logs + code mode)</span></label>
+        <input type="file" id="source-input" data-testid="source-input" multiple>
+        <p class="hint" id="source-hint" data-testid="source-hint">The root-cause agent can list and read these files and cite the faulty line. They are sent to Google Gemini like the logs (masked the same pattern-based way; on the free tier Google may use what is sent to improve its products), so only add code you are allowed to share. Folders such as node_modules, .git and dist are skipped.</p>
+        <p class="hint" data-testid="source-local-tests-note">TriageForge never runs your code or tests on this server or in this page; running tests happens only on your own machine. The files you add here are sent to Google Gemini to read; on the free tier Google may use what is sent to improve its products.</p>
+      </div>
+
+      <p class="hint size-limit" id="size-limit" data-testid="size-limit"></p>
+      <p class="hint">Run uses uploaded files first, then the loaded sample, then pasted text.</p>
+
+      <div class="field toggle-field">
+        <label class="toggle">
+          <input type="checkbox" id="fault-toggle" data-testid="fault-toggle">
+          <span>Inject faults</span>
+        </label>
+        <p class="hint">Makes one real Gemini call fail once (an HTTP 429 for log_analyst, a malformed reply for root_cause). The agents retry against the real model; the answer still comes from Gemini.</p>
+      </div>
+
+      <!-- Optional per-run Gemini key: shown only when /health says userKey is true. Never stored. -->
+      <div class="field" id="gemini-key-field" data-testid="gemini-key-field" hidden>
+        <label for="gemini-key-input">Your Gemini API key (optional)</label>
+        <input type="password" id="gemini-key-input" data-testid="gemini-key-input" autocomplete="off" spellcheck="false">
+        <p class="hint" data-testid="gemini-key-hint">Your key is used only for this run and never saved: it is sent in a request header to this server, which passes it only to Google Gemini, and is not stored in the browser, the logs or the trace. On Gemini's free tier, Google may use what is sent to improve its products.</p>
+        <p class="hint" data-testid="key-local-tests-note">TriageForge never runs your code or tests on this server or in this page; running tests happens only on your own machine. Your logs, any code you add and this key go to Google Gemini; on the free tier Google may use what is sent to improve its products.</p>
+      </div>
+
+      <button type="button" id="run-button" class="primary" data-testid="run-button">Run triage</button>
+      <p class="status" id="run-status" data-testid="run-status" role="status" aria-live="polite">idle</p>
+      <p class="error-message" id="error-message" data-testid="error-message" role="alert" hidden></p>
+
+      <!-- The router's one stack question: shown when POST /api/triage answers needsAnswer. -->
+      <div class="stack-question" id="stack-question" data-testid="stack-question" role="group" aria-labelledby="stack-question-text" hidden>
+        <p class="stack-question-text" id="stack-question-text" data-testid="stack-question-text"></p>
+        <div class="row stack-question-options" id="stack-question-options" data-testid="stack-question-options"></div>
+        <label for="stack-answer-input">Or type it</label>
+        <div class="row">
+          <input type="text" id="stack-answer-input" data-testid="stack-answer-input" maxlength="200" autocomplete="off" spellcheck="false" placeholder="for example Python / Django">
+          <button type="button" id="stack-answer-submit" class="primary" data-testid="stack-answer-submit">Submit</button>
+        </div>
+      </div>
+
+      <!-- Replayable trace: save a finished run and load it back (no model is called). -->
+      <div class="field trace-file-field">
+        <p class="trace-file-title">Saved trace</p>
+        <div class="row">
+          <button type="button" id="download-trace" class="secondary" data-testid="download-trace" disabled>Download trace</button>
+        </div>
+        <label class="trace-load-label" for="trace-file-input">Load trace (.json)</label>
+        <input type="file" id="trace-file-input" data-testid="trace-file-input" accept=".json,application/json">
+        <label class="trace-load-label" for="trace-paste-input">Or paste a trace file</label>
+        <textarea id="trace-paste-input" data-testid="trace-paste-input" rows="4" spellcheck="false" placeholder="Paste the JSON of a downloaded trace file here"></textarea>
+        <div class="row">
+          <button type="button" id="trace-paste-load" class="secondary" data-testid="trace-paste-load">Load pasted trace</button>
+        </div>
+        <p class="error-message" id="trace-load-error" data-testid="trace-load-error" role="alert" hidden></p>
+        <p class="hint">Loading a saved trace checks it on the server and replays its recorded steps. No model is called and no key is needed.</p>
+      </div>
+    </section>
+
+    <section class="panel timeline-panel" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">Agent trace <span class="count" id="trace-count" data-testid="trace-count"></span></h2>
+      <p class="replay-banner" id="replay-banner" data-testid="replay-banner" role="status" hidden></p>
+      <div class="replay-controls" id="replay-controls" data-testid="replay-controls" hidden>
+        <div class="replay-buttons">
+          <button type="button" id="replay-prev" class="secondary" data-testid="replay-prev">Previous</button>
+          <button type="button" id="replay-next" class="secondary" data-testid="replay-next">Next step</button>
+          <button type="button" id="replay-all" class="secondary" data-testid="replay-all">Show all</button>
+          <span class="replay-position" id="replay-position" data-testid="replay-position"></span>
+        </div>
+        <p class="replay-step-label" id="replay-step-label" data-testid="replay-step-label"></p>
+      </div>
+      <p class="empty" id="timeline-empty">Run a triage to see each tool call and agent step it made.</p>
+      <ol class="timeline" id="timeline" data-testid="trace-timeline" data-count="0"></ol>
+    </section>
+
+    <section class="panel diagnosis-panel" aria-labelledby="diagnosis-heading">
+      <h2 id="diagnosis-heading">Ranked diagnosis</h2>
+      <p class="empty" id="diagnosis-empty">The ranked root-cause hypotheses appear here when the run finishes.</p>
+      <p class="hint replay-diagnosis-note" id="replay-diagnosis-note" data-testid="replay-diagnosis-note" hidden>The diagnosis appears at the last step of the replay.</p>
+      <div id="run-totals" data-testid="run-totals-slot"></div>
+      <p class="hint" id="result-meta" data-testid="result-meta"></p>
+      <p class="stack-info" id="stack-info" data-testid="stack-info" hidden></p>
+      <p class="mask-info" id="mask-info" data-testid="mask-info" role="status" hidden></p>
+      <div class="fault-notice" id="fault-notice" data-testid="fault-notice" role="status" hidden></div>
+      <div class="diagnosis" id="diagnosis" data-testid="diagnosis"></div>
+    </section>
+  </main>
+</body>
+</html>

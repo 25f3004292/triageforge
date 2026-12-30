@@ -1,0 +1,3 @@
+2026-12-11T19:18:50.110Z INFO [accounts] password reset requested user=u_201
+2026-12-11T19:20:52.870Z WARN [accounts] password reset mail for u_201 still not confirmed after 120s
+2026-12-11T19:21:30.200Z INFO [accounts] login ok user=u_330

@@ -1,0 +1,19 @@
+{
+  "name": "triageforge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"tests/*.test.ts\" \"test/*.test.ts\"",
+    "start": "node src/serve.ts",
+    "eval": "node eval/run.ts",
+    "triage": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

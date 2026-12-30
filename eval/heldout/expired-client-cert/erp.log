@@ -1,0 +1,4 @@
+2026-12-09T23:50:11.800Z INFO [erp] mTLS client accepted CN=warehouse.internal notAfter=2026-12-10T00:00:00Z
+2026-12-10T00:00:12.300Z ERROR [erp] TLS handshake from 10.8.0.21 rejected: client certificate has expired
+2026-12-10T00:10:12.300Z ERROR [erp] TLS handshake from 10.8.0.21 rejected: client certificate has expired
+2026-12-10T00:12:00.000Z INFO [erp] mTLS client accepted CN=accounting.internal notAfter=2027-06-01T00:00:00Z

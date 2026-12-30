@@ -1,0 +1,48 @@
+{
+  "id": "wrong-db-name",
+  "title": "Billing points at a database that does not exist",
+  "rootCause": {
+    "category": "config",
+    "service": "billing",
+    "summary": "The billing chart 1.18.0 set DB_NAME to billling_prod with a typing error, so every query fails because that database does not exist."
+  },
+  "services": [
+    "billing",
+    "orders",
+    "postgres"
+  ],
+  "files": {
+    "billing.log": {
+      "entries": 6,
+      "errors": 3,
+      "firstTimestamp": "2026-12-09T14:30:00.200Z",
+      "lastTimestamp": "2026-12-09T14:31:02.610Z",
+      "services": [
+        "billing"
+      ]
+    },
+    "postgres.log": {
+      "entries": 4,
+      "errors": 2,
+      "firstTimestamp": "2026-12-09T14:29:40.000Z",
+      "lastTimestamp": "2026-12-09T14:30:40.120Z",
+      "services": [
+        "postgres"
+      ]
+    },
+    "orders.log": {
+      "entries": 2,
+      "errors": 1,
+      "firstTimestamp": "2026-12-09T14:30:14.050Z",
+      "lastTimestamp": "2026-12-09T14:31:15.300Z",
+      "services": [
+        "orders"
+      ]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-09T14:30:01.399Z",
+  "keyErrorSubstrings": [
+    "database \"billling_prod\" does not exist"
+  ],
+  "heldOut": true
+}

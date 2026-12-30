@@ -1,0 +1,6 @@
+2026-12-09T14:30:00.200Z INFO [billing] config loaded from chart 1.18.0: DB_HOST=pg-main DB_NAME=billling_prod POOL=10
+2026-12-09T14:30:00.950Z INFO [billing] billing 7.1.2 started on :9000
+2026-12-09T14:30:01.402Z ERROR [billing] FATAL from server: database "billling_prod" does not exist
+2026-12-09T14:30:12.700Z ERROR [billing] POST /invoices 500: database "billling_prod" does not exist
+2026-12-09T14:30:29.018Z WARN [billing] readiness probe failing, 3 of 3 attempts
+2026-12-09T14:31:02.610Z ERROR [billing] nightly job charge-cards aborted: database "billling_prod" does not exist

@@ -1,0 +1,24 @@
+2026-12-20 14:20:01,104 INFO [worker] celery@report-worker-7d9f ready (concurrency=4, pool=prefork)
+2026-12-20 14:20:01,220 INFO [worker] Connected to redis://redis:6379/0
+2026-12-20 14:21:15,530 INFO [worker] Task reports.generate[a1f0] received
+2026-12-20 14:21:19,882 INFO [worker] Task reports.generate[a1f0] succeeded in 4.35s; rss=612MB
+2026-12-20 14:22:40,017 INFO [worker] Task reports.generate[b77c] received
+2026-12-20 14:22:46,901 INFO [worker] Task reports.generate[b77c] succeeded in 6.88s; rss=1034MB
+2026-12-20 14:23:58,334 WARN [worker] rss=1480MB exceeds soft limit 1400MB; _ROW_CACHE entries=48211
+2026-12-20 14:24:30,002 INFO [worker] Task reports.generate[c3d2] received
+2026-12-20 14:24:39,118 WARNING [worker] rss=1873MB after gc.collect() freed 3MB
+2026-12-20 14:25:02,540 ERROR [worker] Task reports.generate[c3d2] raised unexpected: MemoryError()
+Traceback (most recent call last):
+  File "/app/reports/tasks.py", line 57, in generate
+    rows = list(fetch_rows(report_id))
+  File "/app/reports/cache.py", line 31, in fetch_rows
+    _ROW_CACHE[key] = [dict(r) for r in cursor]
+MemoryError
+2026-12-20 14:25:03,001 INFO [worker] Task reports.generate[d901] received
+2026-12-20 14:25:20,415 INFO [worker] celery@report-worker-7d9f ready (concurrency=4, pool=prefork)
+2026-12-20 14:25:20,530 INFO [worker] Connected to redis://redis:6379/0
+2026-12-20 14:26:41,700 INFO [worker] Task reports.generate[d901] received
+2026-12-20 14:27:12,933 WARN [worker] rss=1502MB exceeds soft limit 1400MB; _ROW_CACHE entries=50112
+2026-12-20 14:27:55,250 CRITICAL [worker] Worker exited prematurely: signal 9 (SIGKILL) Job: 4.
+2026-12-20 14:28:14,006 INFO [worker] celery@report-worker-7d9f ready (concurrency=4, pool=prefork)
+2026-12-20 14:28:14,118 INFO [worker] Connected to redis://redis:6379/0

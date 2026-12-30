@@ -1,0 +1,20 @@
+Dec 22 07:10:00 web-2 service-a[3301]: INFO starting service-a 1.18.4, inventory client base_url=http://service-b.internal:8080 timeout=2s
+Dec 22 07:10:01 web-2 service-a[3301]: INFO GET /api/products 200 38ms
+Dec 22 07:10:44 web-2 service-a[3301]: INFO GET /api/products/771/stock 200 21ms upstream=service-b
+Dec 22 07:11:30 web-2 service-a[3301]: INFO POST /api/basket 201 64ms upstream=service-b
+Dec 22 07:12:05 web-2 service-a[3301]: INFO GET /api/products/204/stock 200 19ms upstream=service-b
+Dec 22 07:12:58 web-2 service-a[3301]: WARN upstream service-b slow: GET /stock/118 took 1870ms
+Dec 22 07:13:02 web-2 service-a[3301]: ERROR GET /api/products/118/stock 503 upstream service-b unavailable: no healthy upstream (0/2 endpoints ready)
+Dec 22 07:13:04 web-2 service-a[3301]: ERROR POST /api/basket 503 upstream service-b unavailable: dial tcp 10.0.9.41:8080: connect: connection refused
+Dec 22 07:13:05 web-2 service-a[3301]: WARN retrying upstream service-b request POST /stock/reserve (attempt 2/3)
+Dec 22 07:13:07 web-2 service-a[3301]: ERROR POST /api/basket 503 upstream service-b unavailable: no healthy upstream (0/2 endpoints ready)
+Dec 22 07:13:30 web-2 service-a[3301]: INFO GET /api/products 200 41ms
+Dec 22 07:14:00 web-2 service-a[3301]: WARN circuit breaker inventory-service-b OPEN after 20 consecutive failures, failing fast for 30s
+Dec 22 07:14:12 web-2 service-a[3301]: ERROR GET /api/products/771/stock 503 circuit breaker inventory-service-b is open
+Dec 22 07:14:30 web-2 service-a[3301]: WARN circuit breaker inventory-service-b HALF_OPEN, sending probe GET /healthz
+Dec 22 07:14:32 web-2 service-a[3301]: ERROR probe to upstream service-b failed: GET http://service-b.internal:8080/healthz: context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Dec 22 07:14:32 web-2 service-a[3301]: WARN circuit breaker inventory-service-b OPEN again
+Dec 22 07:15:10 web-2 service-a[3301]: INFO GET /api/products/204 200 12ms (served from local cache, stock unknown)
+Dec 22 07:15:45 web-2 service-a[3301]: ERROR POST /api/checkout 503 upstream service-b unavailable: no healthy upstream (0/2 endpoints ready)
+Dec 22 07:16:30 web-2 service-a[3301]: ERROR 162 of 380 requests failed in the last 60s (error rate 43%), all on routes that call upstream service-b
+Dec 22 07:17:00 web-2 service-a[3301]: INFO GET /healthz 200 1ms

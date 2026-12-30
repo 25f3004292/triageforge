@@ -1,0 +1,12 @@
+2026-12-21T23:55:00.004Z INFO [payments] processed payment intent pi_3Q9xLm amount=42.00 EUR
+2026-12-21T23:56:40.210Z INFO [payments] POST /v2/intents 201 (34ms)
+2026-12-21T23:58:00.000Z WARN [payments] TLS certificate /etc/tls/tls.crt expires in 2m0s (notAfter=2026-12-22T00:00:00Z); last auto-renewal attempt failed at 2026-12-20T03:00:12Z: ACME order rate limited
+2026-12-21T23:58:59.120Z INFO [payments] POST /v2/confirm 200 (61ms)
+2026-12-21T23:59:45.660Z INFO [payments] reconciliation batch 8812 complete: 1204 records
+2026-12-22T00:00:04.018Z ERROR [payments] http: TLS handshake error from 10.0.1.9:51722: remote error: tls: bad certificate
+2026-12-22T00:01:12.300Z ERROR [payments] http: TLS handshake error from 10.0.1.9:51740: remote error: tls: bad certificate
+2026-12-22T00:02:00.000Z INFO [payments] reconciliation batch 8813 complete: 0 records
+2026-12-22T00:02:45.512Z ERROR [payments] http: TLS handshake error from 10.0.1.9:51766: remote error: tls: bad certificate
+2026-12-22T00:03:22.019Z ERROR [payments] http: TLS handshake error from 10.0.1.9:51781: remote error: tls: bad certificate
+2026-12-22T00:04:00.000Z WARN [payments] no inbound requests in 240s while gateway reports healthy
+2026-12-22T00:09:02.700Z ERROR [payments] http: TLS handshake error from 10.0.1.9:51840: remote error: tls: bad certificate

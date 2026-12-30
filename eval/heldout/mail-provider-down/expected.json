@@ -1,0 +1,39 @@
+{
+  "id": "mail-provider-down",
+  "title": "Mail provider outage stops notifications",
+  "rootCause": {
+    "category": "dependency",
+    "service": "notifications",
+    "summary": "The external mail provider answers 502 and times out, so notifications cannot send mail and its retry queue grows."
+  },
+  "services": [
+    "accounts",
+    "notifications"
+  ],
+  "files": {
+    "notifications.log": {
+      "entries": 8,
+      "errors": 4,
+      "firstTimestamp": "2026-12-11T19:10:00.000Z",
+      "lastTimestamp": "2026-12-11T19:21:12.350Z",
+      "services": [
+        "notifications"
+      ]
+    },
+    "accounts.log": {
+      "entries": 3,
+      "errors": 0,
+      "firstTimestamp": "2026-12-11T19:18:50.110Z",
+      "lastTimestamp": "2026-12-11T19:21:30.200Z",
+      "services": [
+        "accounts"
+      ]
+    }
+  },
+  "firstErrorTimestamp": "2026-12-11T19:18:31.900Z",
+  "keyErrorSubstrings": [
+    "502 Bad Gateway",
+    "mail-api"
+  ],
+  "heldOut": true
+}

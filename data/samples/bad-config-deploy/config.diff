@@ -1,0 +1,13 @@
+diff --git a/deploy/api/.env.production b/deploy/api/.env.production
+index 3a1c9e2..7b0d44f 100644
+--- a/deploy/api/.env.production
++++ b/deploy/api/.env.production
+@@ -4,7 +4,7 @@ NODE_ENV=production
+ PORT=3000
+ LOG_LEVEL=info
+ DATABASE_URL=postgres://app@db.internal:5432/app
+-REDIS_URL=redis://cache.internal:6379/0
++REDIS_URL=redis://cache.internal:6380/0
+ SESSION_TTL_SECONDS=86400
+ FEATURE_NEW_CHECKOUT=false
+ RATE_LIMIT_PER_MIN=600
