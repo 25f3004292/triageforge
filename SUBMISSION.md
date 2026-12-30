@@ -96,9 +96,9 @@ On the page: choose a sample in **Bundled sample**, click **Load**, then **Run t
 
 ## Links
 
-- Live app: `<add your Render URL>`
+- Live app: https://triageforge.onrender.com (free hosting: after a quiet spell the first load can take about a minute)
 - Walkthrough video: `<add your walkthrough link>`
-- Source code: `https://github.com/25f3004292/triageforge`
+- Source code: https://github.com/25f3004292/triageforge
 
 ## Data and privacy note
 
